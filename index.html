@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>JM Construções</title>
+<meta name="claude:search" content="Sistema de gestão para pedreiro MEI: clientes, orçamentos e recibos em PDF, controle de caixa, termômetro do teto MEI e backup. Parecido com um app de ordens de serviço e mini ERP para prestadores de serviço.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#657083;--pr:#1e3a5f;--ac:#f59e0b;--bd:#dde3ec;--ok:#198754;--er:#c62828;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151c;--card:#1a222d;--tx:#e8edf3;--mu:#98a4b5;--pr:#7fa8dc;--bd:#2c3846;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10151c;--card:#1a222d;--tx:#e8edf3;--mu:#98a4b5;--pr:#7fa8dc;--bd:#2c3846;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+aside{position:fixed;left:0;top:0;bottom:0;width:210px;background:#1e3a5f;color:#fff;padding:14px 10px;display:none;flex-direction:column;gap:4px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#1e3a5f;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button,aside button{flex:1;background:none;border:0;color:#cfd8e6;padding:8px 2px;font-size:11px;border-radius:10px;cursor:pointer}
+nav button b{display:block;font-size:20px}
+aside button{flex:none;text-align:left;font-size:16px;padding:12px;display:flex;gap:10px}
+.on{background:var(--ac)!important;color:#1b2430!important;font-weight:700}
+main{padding:14px 14px 90px;max-width:900px;margin:0 auto}
+@media(min-width:800px){aside{display:flex}nav{display:none}main{margin-left:230px;padding-bottom:30px}}
+h1{font-size:22px;margin:4px 0 12px}h3{margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{font-size:12px;color:var(--mu)}.v{font-size:20px;font-weight:700}
+.btn{background:var(--pr);color:#fff;border:0;border-radius:12px;padding:14px 16px;font-size:16px;font-weight:600;cursor:pointer;min-height:48px}
+.btn.a{background:var(--ac);color:#1b2430}.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--er)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;margin:3px 0 8px}
+label{font-size:12px;color:var(--mu)}
+.li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.li:last-child{border:0}.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bd)}
+.bar{height:16px;background:var(--bd);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+#md{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:env(safe-area-inset-top,0px) 8px 0}
+.box{background:var(--bg);width:100%;max-width:640px;margin:10px 0;border-radius:16px;padding:14px}
+.it{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:8px;background:var(--card)}
+.it .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+canvas{border:1px dashed var(--mu);border-radius:10px;background:#fff;width:100%;touch-action:none}
+#ts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 16px;border-radius:99px;z-index:30;display:none}
+.neg{color:var(--er)}.pos{color:var(--ok)}
+#sp{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#1e3a5f,#0f2036);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .5s;cursor:pointer}
+#sp svg{width:min(80vw,320px);animation:spi 1s ease-out both}#sp p{margin:0;color:#cfd8e6;animation:spi 1s .4s ease-out both}#sp small{color:#f59e0b;animation:spi 1s .8s ease-out both}
+.auth{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px}.auth-box{width:100%;max-width:420px}.auth-box h1{margin-top:0}.auth-msg{color:var(--er);min-height:1.4em}
+@keyframes spi{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="sp" onclick="spOff()"><svg viewBox="0 0 200 150" aria-label="JM Construções"><path d="M20 74 L100 6 L180 74 V132 H20Z" fill="#f59e0b"/><path d="M100 6 L180 74 V132 H100Z" fill="#fff" opacity=".12"/><rect x="84" y="92" width="32" height="40" fill="#1e3a5f"/><text x="100" y="78" text-anchor="middle" fill="#1e3a5f" font-family="Arial" font-weight="800" font-size="34">JM</text><text x="100" y="148" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="20">Construções</text></svg><p>Serviços de Pedreiro, Alvenaria e Reformas</p><small>Toque para entrar</small></div>
+<section id="auth" class="auth"><div class="card auth-box"><h1>JM Construções</h1><p>Entre com sua conta autorizada.</p><form id="login"><label>E-mail</label><input id="login-email" type="email" autocomplete="username" required><label>Senha</label><input id="login-password" type="password" autocomplete="current-password" required><button class="btn" type="submit" style="width:100%">Entrar</button></form><p id="auth-msg" class="auth-msg" role="status"></p></div></section>
+<aside id="sd"></aside><main id="mn"></main><nav id="nv"></nav><div id="md"></div><div id="ts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const DEF={nome:'JM Construções'},$=s=>document.querySelector(s),R=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
+esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+uid=()=>Math.random().toString(36).slice(2,9),today=()=>new Date().toISOString().slice(0,10),
+fd=d=>d.split('-').reverse().join('/'),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+let S,V='home',ed=null,pend=null,cm=today().slice(0,7),q='',supa=null,stateVersion=null,syncTimer=null,syncConflict=false,syncChain=Promise.resolve();
+function save(){
+if(supa&&stateVersion!==null&&!syncConflict){clearTimeout(syncTimer);syncTimer=setTimeout(syncState,500)}
+}
+function syncState(){
+syncChain=syncChain.then(async()=>{
+if(!supa||stateVersion===null||syncConflict)return false;
+const expected=stateVersion,snapshot=JSON.parse(JSON.stringify(S));
+let result;
+try{result=await supa.from('jm_app_state').update({data:snapshot,version:expected+1}).eq('id',1).eq('version',expected).select('version').maybeSingle()}
+catch(e){toast('Erro ao sincronizar: '+e.message);return false}
+const{data,error}=result;
+if(error){toast('Erro ao sincronizar: '+error.message);return false}
+if(!data){syncConflict=true;toast('Os dados mudaram em outro aparelho. Saia e entre novamente para carregar a versão atual.');return false}
+stateVersion=data.version;
+return true;
+}).catch(e=>{toast('Erro ao sincronizar: '+e.message);return false});
+return syncChain;
+}
+function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
+function setAuth(show,message=''){
+$('#auth').style.display=show?'flex':'none';
+$('#sd').style.display=show?'none':'';
+$('#mn').style.display=show?'none':'';
+$('#nv').style.display=show?'none':'';
+$('#auth-msg').textContent=message;
+}
+function applyPublicDefaults(){
+S.cfg=S.cfg||{};
+S.cfg.nome=DEF.nome;
+delete S.cfg.cnpj;delete S.cfg.cpf;delete S.cfg.regime;
+}
+async function loadCloudState(){
+const{data,error}=await supa.from('jm_app_state').select('data,version').eq('id',1).maybeSingle();
+if(error)throw new Error(error.message);
+if(data){S=data.data;stateVersion=data.version}
+else{
+S=seed();
+const{data:created,error:createError}=await supa.from('jm_app_state').insert({id:1,data:S,version:1}).select('version').single();
+if(createError){
+if(createError.code!=='23505')throw new Error(createError.message);
+const{data:existing,error:retryError}=await supa.from('jm_app_state').select('data,version').eq('id',1).single();
+if(retryError)throw new Error(retryError.message);
+S=existing.data;stateVersion=existing.version;
+}else stateVersion=created.version;
+}
+const previous=JSON.stringify(S);
+applyPublicDefaults();
+if(JSON.stringify(S)!==previous){
+const expected=stateVersion;
+const{data:updated,error:updateError}=await supa.from('jm_app_state').update({data:S,version:expected+1}).eq('id',1).eq('version',expected).select('version').maybeSingle();
+if(updateError)throw new Error(updateError.message);
+if(!updated)throw new Error('Os dados mudaram em outro aparelho. Entre novamente para carregar a versão atual.');
+stateVersion=updated.version;
+}
+}
+async function enterApp(){
+setAuth(true,'Carregando dados protegidos...');
+try{await loadCloudState();render();setAuth(false)}
+catch(e){setAuth(true,'Não foi possível carregar os dados: '+e.message)}
+}
+async function startApp(){
+if(!window.supabase?.createClient||!window.JM_SUPABASE_URL||!window.JM_SUPABASE_ANON_KEY){
+setAuth(true,'Configure o projeto Supabase antes de entrar.');
+return;
+}
+supa=window.supabase.createClient(window.JM_SUPABASE_URL,window.JM_SUPABASE_ANON_KEY);
+const{data,error}=await supa.auth.getSession();
+if(error){setAuth(true,'Não foi possível verificar o acesso: '+error.message);return}
+supa.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){stateVersion=null;S=null;setAuth(true);$('#login-password').value=''}});
+if(data.session)await enterApp();else setAuth(true);
+}
+$('#login').addEventListener('submit',async e=>{
+e.preventDefault();
+if(!supa){setAuth(true,'O acesso ainda não foi configurado.');return}
+const email=$('#login-email').value.trim(),password=$('#login-password').value;
+try{
+const{error}=await supa.auth.signInWithPassword({email,password});
+if(error){setAuth(true,'Não foi possível entrar: '+error.message);return}
+await enterApp();
+}catch(error){setAuth(true,'Não foi possível entrar: '+error.message)}
+});
+async function signOut(){
+clearTimeout(syncTimer);
+if(syncConflict){
+const{error}=await supa.auth.signOut();
+if(error)toast('Não foi possível sair: '+error.message);
+return;
+}
+if(!await syncState()){toast('Não foi possível sair antes de sincronizar os dados. Tente novamente.');return}
+try{const{error}=await supa.auth.signOut();if(error)toast('Não foi possível sair: '+error.message)}
+catch(error){toast('Não foi possível sair: '+error.message)}
+}
+function cf(k,f){if(pend==k){pend=null;f()}else{pend=k;toast('Toque de novo para confirmar');setTimeout(()=>pend=null,3000)}}
+function seed(){return{cfg:{...DEF,tel:'',email:'',cid:'',teto:81000},n:1,cx:[],cli:[],docs:[]}}
+const tot=(d,k)=>sum(d.itens.filter(i=>!k||i.k==k),i=>i.q*i.v),
+cl=id=>S.cli.find(c=>c.id==id)||{nome:'—',doc:'',tel:'',end:''};
+function sync(d){S.cx=S.cx.filter(x=>x.doc!=d.id);
+if(d.st=='Pago'&&d.tipo=='Recibo')[['mo','Mão de obra',1],['mat','Repasse de material',0]].forEach(([k,cat,m])=>{const v=tot(d,k);
+if(v)S.cx.push({id:uid(),doc:d.id,data:d.data,t:'in',cat,desc:'Recibo '+d.num+' - '+cl(d.cli).nome,v,mei:m,demo:d.demo})})}
+// valor por extenso
+const U=['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'],
+D=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'],
+C=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+function t3(n){if(n==100)return'cem';const r=[];if(n>=100){r.push(C[n/100|0]);n%=100}
+if(n)r.push(n<20?U[n]:D[n/10|0]+(n%10?' e '+U[n%10]:''));return r.join(' e ')}
+function num(n){if(!n)return'zero';const m=n/1e6|0,k=(n%1e6)/1e3|0,r=n%1e3,p=[];
+if(m)p.push(m==1?'um milhão':t3(m)+' milhões');if(k)p.push(k==1?'mil':t3(k)+' mil');if(r)p.push(t3(r));
+return p.reduce((a,x,i)=>i?a+((i==p.length-1&&(r<100||r%100==0))?' e ':', ')+x:x,'')}
+function ext(v){const r=Math.floor(v+1e-9),c=Math.round((v-r)*100);let s='';
+if(r)s=num(r)+(r==1?' real':(r%1e6==0?' de reais':' reais'));if(c)s+=(s?' e ':'')+num(c)+(c==1?' centavo':' centavos');return s||'zero real'}
+// navegação
+const NAV=[['home','🏠','Início'],['cli','👷','Clientes'],['docs','📄','Documentos'],['cx','💰','Caixa'],['cfg','⚙️','Config']];
+function render(){const h=NAV.map(n=>`<button class="${V==n[0]?'on':''}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[2]}</button>`).join('');
+$('#nv').innerHTML=h;$('#sd').innerHTML=logoSvg()+NAV.map(n=>`<button class="${V==n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]} ${n[2]}</button>`).join('');
+$('#mn').innerHTML=({home,cli:cliV,docs:docsV,cx:cxV,cfg:cfgV})[V]();window.scrollTo(0,0)}
+function go(v){V=v;render()}
+function logoSvg(){return`<svg viewBox="0 0 180 56" style="width:100%;margin-bottom:14px"><path d="M6 30 L30 8 L54 30 V52 H6Z" fill="#f59e0b" opacity=".9"/><rect x="24" y="36" width="12" height="16" fill="#1e3a5f"/><text x="60" y="30" fill="#fff" font-family="Arial" font-weight="800" font-size="22">JM</text><text x="60" y="48" fill="#cfd8e6" font-family="Arial" font-size="13">Construções</text></svg>`}
+// início
+function home(){const m=today().slice(0,7),y=m.slice(0,4),mo=sum(S.cx.filter(x=>x.t=='in'&&x.mei&&x.data.startsWith(m)),x=>x.v),
+ds=sum(S.cx.filter(x=>x.t=='out'&&x.data.startsWith(m)),x=>x.v),ab=S.docs.filter(d=>d.tipo=='Orçamento'&&d.st=='Aberto'),
+ay=sum(S.cx.filter(x=>x.t=='in'&&x.mei&&x.data.startsWith(y)),x=>x.v),p=ay/S.cfg.teto*100,cor=p>=100?'var(--er)':p>=80?'var(--ac)':'var(--ok)';
+return`<h1>Resumo do mês</h1><div class="g"><div class="card"><div class="k">Mão de obra recebida</div><div class="v pos">${R(mo)}</div></div>
+<div class="card"><div class="k">Despesas</div><div class="v neg">${R(ds)}</div></div>
+<div class="card"><div class="k">Saldo líquido</div><div class="v ${mo-ds<0?'neg':''}">${R(mo-ds)}</div></div>
+<div class="card"><div class="k">Orçamentos em aberto (${ab.length})</div><div class="v">${R(sum(ab,d=>tot(d)))}</div></div></div>
+<div class="card"><b>Termômetro do teto MEI ${y}</b><div class="bar" style="margin:10px 0"><i style="width:${Math.min(100,p)}%;background:${cor}"></i></div>
+<div>${R(ay)} de ${R(S.cfg.teto)} (${p.toFixed(1)}%)</div>
+${p>=80?`<div style="color:${cor};font-weight:700;margin-top:6px">⚠️ ${p>=100?'Teto ultrapassado!':'Atenção: você passou de 80% do limite anual.'}</div>`:''}
+<div class="k" style="margin-top:6px">Conta só mão de obra; repasse de material não entra.</div></div>
+<div class="row"><button class="btn a" onclick="newDoc('Recibo')">+ Novo Recibo/Serviço</button><button class="btn" onclick="cliForm()">+ Novo Cliente</button><button class="btn s" onclick="cxForm('out')">+ Lançar Despesa</button></div>`}
+// clientes
+function cliV(){const l=S.cli.filter(c=>(c.nome+' '+c.end).toLowerCase().includes(q.toLowerCase()));
+return`<h1>Clientes</h1><button class="btn a" style="width:100%" onclick="cliForm()">+ Novo cliente</button>
+<input placeholder="🔍 Buscar por nome ou bairro/cidade" value="${esc(q)}" oninput="q=this.value;go2()" style="margin-top:10px"><div class="card" id="cl">${cliList(l)}</div>`}
+const cliList=l=>l.map(c=>`<div class="li" onclick="cliDet('${c.id}')"><div><b>${esc(c.nome)}</b><div class="k">${esc(c.end)}</div></div>›</div>`).join('')||'<div class="k">Nenhum cliente.</div>';
+function go2(){$('#cl').innerHTML=cliList(S.cli.filter(c=>(c.nome+' '+c.end).toLowerCase().includes(q.toLowerCase())))}
+function cliForm(id){const c=S.cli.find(x=>x.id==id)||{};
+modal(`<h1>${id?'Editar':'Novo'} cliente</h1><label>Nome completo / Razão Social</label><input id="f1" value="${esc(c.nome)}"><label>CPF ou CNPJ</label><input id="f2" value="${esc(c.doc)}">
+<label>Telefone/WhatsApp</label><input id="f3" type="tel" value="${esc(c.tel)}"><label>Endereço da obra/residência (com bairro/cidade)</label><input id="f4" value="${esc(c.end)}">
+<label>Observações</label><textarea id="f5">${esc(c.obs)}</textarea><div class="row"><button class="btn" onclick="cliSave('${id||''}')">Salvar</button><button class="btn s" onclick="closeM()">Cancelar</button></div>`)}
+function cliSave(id){const n=$('#f1').value.trim();if(!n)return toast('Informe o nome');const o={nome:n,doc:$('#f2').value,tel:$('#f3').value,end:$('#f4').value,obs:$('#f5').value};
+if(id)Object.assign(S.cli.find(c=>c.id==id),o);else S.cli.push({id:uid(),...o});save();closeM();render()}
+function cliDet(id){const c=cl(id),h=S.docs.filter(d=>d.cli==id),w=(c.tel||'').replace(/\D/g,'');
+modal(`<h1>${esc(c.nome)}</h1><div class="card">${esc(c.doc)}<br>${esc(c.tel)}<br>${esc(c.end)}<br><span class="k">${esc(c.obs)}</span></div>
+<div class="row">${w?`<a class="btn a" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://wa.me/${w.length<12?'55':''}${w}">WhatsApp</a>`:''}<button class="btn s" onclick="cliForm('${id}')">Editar</button></div>
+<h3>Histórico</h3><div class="card">${h.map(d=>`<div class="li" onclick="openDoc('${d.id}')"><div><b>${d.tipo} ${d.num}</b> <span class="tag">${d.st}</span><div class="k">${fd(d.data)}</div></div><b>${R(tot(d))}</b></div>`).join('')||'<div class="k">Sem documentos.</div>'}</div>
+<div class="row"><button class="btn r" onclick="cf('dc${id}',()=>{S.cli=S.cli.filter(x=>x.id!='${id}');save();closeM();render()})">Excluir</button><button class="btn s" onclick="closeM()">Fechar</button></div>`)}
+// documentos
+function docsV(){return`<h1>Orçamentos e Recibos</h1><div class="row"><button class="btn a" onclick="newDoc('Orçamento')">+ Orçamento</button><button class="btn" onclick="newDoc('Recibo')">+ Recibo</button></div>
+<div class="card">${[...S.docs].reverse().map(d=>`<div class="li" onclick="openDoc('${d.id}')"><div><b>${d.tipo} ${d.num}</b> <span class="tag">${d.st}</span><div class="k">${esc(cl(d.cli).nome)} · ${fd(d.data)}</div></div><b>${R(tot(d))}</b></div>`).join('')||'<div class="k">Nenhum documento ainda.</div>'}</div>`}
+function newDoc(t){ed={id:uid(),tipo:t,data:today(),cli:'',itens:[{d:'',q:1,u:'diária',v:0,k:'mo'}],pag:'Pix',obs:'',st:t=='Recibo'?'Pago':'Aberto',sig:''};edR()}
+function openDoc(id){ed=JSON.parse(JSON.stringify(S.docs.find(d=>d.id==id)));edR()}
+function edR(){const o=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+modal(`<h1>${ed.tipo}${ed.num?' '+ed.num:''}</h1><div class="g"><div><label>Tipo</label><select onchange="ed.tipo=this.value">${o(['Orçamento','Recibo'],ed.tipo)}</select></div><div><label>Data</label><input type="date" value="${ed.data}" onchange="ed.data=this.value"></div></div>
+<label>Cliente</label><select onchange="ed.cli=this.value"><option value="">— selecione —</option>${S.cli.map(c=>`<option value="${c.id}" ${c.id==ed.cli?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>
+<input id="nn" placeholder="…ou digite um novo cliente agora">
+<h3>Itens (máx. 10)</h3>${ed.itens.map((i,n)=>`<div class="it"><input placeholder="Descrição (Alvenaria, Reboco, Contrapiso…)" value="${esc(i.d)}" oninput="ei(${n},'d',this.value)">
+<div class="g3"><div><label>Qtd</label><input type="number" step="any" value="${i.q}" oninput="ei(${n},'q',this.value)"></div><div><label>Unidade</label><input value="${esc(i.u)}" oninput="ei(${n},'u',this.value)"></div><div><label>Valor unit.</label><input type="number" step="any" value="${i.v}" oninput="ei(${n},'v',this.value)"></div></div>
+<div class="row"><select onchange="ei(${n},'k',this.value)"><option value="mo" ${i.k=='mo'?'selected':''}>Mão de obra</option><option value="mat" ${i.k=='mat'?'selected':''}>Repasse de material</option></select><button class="btn s" onclick="ed.itens.splice(${n},1);edR()">Remover</button></div></div>`).join('')}
+<button class="btn s" style="width:100%" onclick="if(ed.itens.length<10){ed.itens.push({d:'',q:1,u:'diária',v:0,k:'mo'});edR()}">+ Adicionar linha</button>
+<div class="card" style="margin-top:10px"><div class="v" id="tt"></div><div class="k" id="ex"></div></div>
+<div class="g"><div><label>Pagamento</label><select onchange="ed.pag=this.value">${o(['Pix','Dinheiro','Cartão'],ed.pag)}</select></div><div><label>Situação</label><select onchange="ed.st=this.value">${o(['Aberto','Aprovado','Recusado','Pago'],ed.st)}</select></div></div>
+<label>Observações</label><textarea oninput="ed.obs=this.value">${esc(ed.obs)}</textarea>
+<button class="btn s" style="width:100%" onclick="sigPad()">✍️ ${ed.sig?'Refazer':'Coletar'} assinatura do cliente na tela</button>${ed.sig?'<img src="'+ed.sig+'" style="height:50px;background:#fff;margin-top:6px">':''}
+<div class="row"><button class="btn" onclick="sv(0)">Salvar</button><button class="btn a" onclick="sv(1)">PDF 1 via</button><button class="btn a" onclick="sv(2)">PDF 2 vias</button></div>
+<div class="row">${S.docs.some(d=>d.id==ed.id)?`<button class="btn r" onclick="cf('dd',()=>{S.cx=S.cx.filter(x=>x.doc!=ed.id);S.docs=S.docs.filter(d=>d.id!=ed.id);save();closeM();render()})">Excluir</button>`:''}<button class="btn s" onclick="closeM()">Fechar</button></div>`);tt()}
+function ei(n,f,v){ed.itens[n][f]=(f=='q'||f=='v')?(+v||0):v;tt()}
+function tt(){$('#tt').textContent=R(tot(ed));$('#ex').textContent=`${ext(tot(ed))} · Mão de obra ${R(tot(ed,'mo'))} · Material ${R(tot(ed,'mat'))}`}
+async function sv(v){const n=$('#nn').value.trim();if(n){const c={id:uid(),nome:n,doc:'',tel:'',end:'',obs:''};S.cli.push(c);ed.cli=c.id}
+if(!ed.cli)return toast('Escolha ou digite o cliente');const i=S.docs.findIndex(x=>x.id==ed.id);
+if(i<0){ed.num=S.n++;S.docs.push(ed)}else S.docs[i]=ed;sync(ed);save();if(v)await pdf(ed,v);closeM();render()}
+function sigPad(){modal(`<h1>Assinatura do cliente</h1><canvas id="cv" width="600" height="220"></canvas><div class="row"><button class="btn s" onclick="cvC()">Limpar</button><button class="btn" onclick="ed.sig=$('#cv').toDataURL('image/png');edR()">Usar</button></div>`);
+const c=$('#cv'),x=c.getContext('2d');x.lineWidth=3;x.lineCap='round';x.strokeStyle='#000';let d=0;
+const P=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+c.onpointerdown=e=>{d=1;x.beginPath();x.moveTo(...P(e))};c.onpointermove=e=>{if(d){x.lineTo(...P(e));x.stroke()}};c.onpointerup=c.onpointerleave=()=>d=0}
+function cvC(){const c=$('#cv');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+// PDF
+function via(p,d,y,lbl){const c=S.cfg,L=12,W=186,cc=cl(d.cli);
+p.setFillColor(30,58,95);p.triangle(L,y+17,L+11,y+6,L+22,y+17,'F');p.rect(L+3,y+17,16,9,'F');p.setFillColor(245,158,11);p.rect(L+9,y+20,4,6,'F');
+p.setTextColor(30,58,95);p.setFont('helvetica','bold');p.setFontSize(16);p.text('JM Construções',L+26,y+16);
+p.setFont('helvetica','normal');p.setFontSize(8);p.setTextColor(70);
+p.text(c.nome||'JM Construções',L+26,y+20.5);p.text([c.tel,c.email,c.cid].filter(Boolean).join('  |  '),L+26,y+24);p.setFontSize(8);
+if(lbl)p.text(lbl,L+W,y+8,{align:'right'});
+p.setDrawColor(245,158,11);p.setLineWidth(.8);p.line(L,y+29,L+W,y+29);
+p.setTextColor(20);p.setFont('helvetica','bold');p.setFontSize(12);p.text(d.tipo.toUpperCase()+' Nº '+String(d.num).padStart(3,'0'),L,y+36);p.text(fd(d.data),L+W,y+36,{align:'right'});
+p.setFont('helvetica','normal');p.setFontSize(9);
+p.text(p.splitTextToSize('Cliente: '+cc.nome+(cc.doc?'  |  CPF/CNPJ: '+cc.doc:''),W)[0],L,y+42);p.text(p.splitTextToSize('Endereço da obra: '+(cc.end||'—'),W)[0],L,y+46.5);
+p.setFillColor(232,236,242);p.rect(L,y+50,W,5,'F');p.setFont('helvetica','bold');p.setFontSize(8);
+p.text('Descrição',L+1,y+53.6);p.text('Tipo',L+92,y+53.6);p.text('Qtd',L+108,y+53.6);p.text('Un.',L+120,y+53.6);p.text('Vl. unit.',L+158,y+53.6,{align:'right'});p.text('Total',L+W-1,y+53.6,{align:'right'});
+p.setFont('helvetica','normal');
+d.itens.slice(0,10).forEach((i,n)=>{const r=y+59+n*5;p.text(p.splitTextToSize(i.d,88)[0]||'',L+1,r);p.text(i.k=='mo'?'Mão de obra':'Material',L+92,r);p.text(String(i.q),L+108,r);p.text(String(i.u),L+120,r);
+p.text(R(i.v),L+158,r,{align:'right'});p.text(R(i.q*i.v),L+W-1,r,{align:'right'})});
+p.setDrawColor(150);p.setLineWidth(.2);p.line(L,y+110,L+W,y+110);
+p.setFontSize(8);p.text(`Mão de obra: ${R(tot(d,'mo'))}  |  Repasse de material: ${R(tot(d,'mat'))}`,L,y+114.5);
+p.setFont('helvetica','bold');p.setFontSize(10);p.text('TOTAL: '+R(tot(d)),L+W,y+114.5,{align:'right'});
+p.setFont('helvetica','normal');p.setFontSize(8);p.text(p.splitTextToSize('Valor por extenso: '+ext(tot(d)),W).slice(0,2),L,y+119.5);
+p.text('Pagamento: '+d.pag+'  |  Situação: '+d.st,L,y+127);p.text(p.splitTextToSize('Obs.: '+(d.obs||'—'),100)[0],L,y+131);
+if(d.sig)try{p.addImage(d.sig,'PNG',L+W-72,y+121,50,16)}catch(e){}
+p.setDrawColor(40);p.line(L,y+138,L+80,y+138);p.line(L+W-80,y+138,L+W,y+138);
+p.text('Assinatura do Prestador (JM Construções)',L+40,y+142,{align:'center'});p.text('Assinatura do Cliente',L+W-40,y+142,{align:'center'})}
+async function pdf(d,n){const p=new window.jspdf.jsPDF('p','mm','a4');via(p,d,0,n==2?'1ª via - Cliente':'');
+if(n==2){p.setLineDashPattern([2,2],0);p.setDrawColor(120);p.line(5,148.5,205,148.5);p.setLineDashPattern([],0);via(p,d,148.5,'2ª via - Arquivo')}
+await dl(`${d.tipo}-${d.num}-JM.pdf`,p.output('blob'))}
+async function dl(name,data){try{const D=window.claude&&await claude.use('downloads');if(!D){const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return}await D.save({filename:name,data})}catch(e){if(!e||e.code!='declined')toast('Não foi possível salvar o arquivo')}}
+// caixa
+const CIN=['Mão de obra','Repasse de material','Outros'],COUT=['DAS MEI','Ferramentas','Transporte/Combustível','Alimentação','Material de Obra','Outros'];
+function cxV(){const l=S.cx.filter(x=>x.data.startsWith(cm)).sort((a,b)=>b.data.localeCompare(a.data)),mei=sum(l.filter(x=>x.t=='in'&&x.mei),x=>x.v),oth=sum(l.filter(x=>x.t=='in'&&!x.mei),x=>x.v),ds=sum(l.filter(x=>x.t=='out'),x=>x.v);
+return`<h1>Controle de Caixa</h1><input type="month" value="${cm}" onchange="cm=this.value||cm;render()"><div class="g"><div class="card"><div class="k">Receita bruta MEI</div><div class="v pos">${R(mei)}</div></div><div class="card"><div class="k">Despesas</div><div class="v neg">${R(ds)}</div></div></div>
+<div class="k">Repasse de material (fora do faturamento): ${R(oth)}</div><div class="row"><button class="btn" onclick="cxForm('in')">+ Entrada</button><button class="btn a" onclick="cxForm('out')">+ Saída</button></div>
+<div class="card">${l.map(x=>`<div class="li"><div><b>${esc(x.cat)}</b><div class="k">${fd(x.data)} · ${esc(x.desc)}</div></div><div style="text-align:right" class="${x.t=='in'?'pos':'neg'}"><b>${x.t=='in'?'+':'−'}${R(x.v)}</b><br><a onclick="cf('x${x.id}',()=>{S.cx=S.cx.filter(y=>y.id!='${x.id}');save();render()})" class="k">excluir</a></div></div>`).join('')||'<div class="k">Sem lançamentos neste mês.</div>'}</div>`}
+function cxForm(t){modal(`<h1>${t=='in'?'Nova entrada':'Nova despesa'}</h1><label>Data</label><input id="x1" type="date" value="${today()}"><label>Categoria</label><select id="x2">${(t=='in'?CIN:COUT).map(c=>`<option>${c}</option>`).join('')}</select>
+<label>Descrição</label><input id="x3"><label>Valor (R$)</label><input id="x4" type="number" step="any" inputmode="decimal"><div class="row"><button class="btn" onclick="cxSave('${t}')">Salvar</button><button class="btn s" onclick="closeM()">Cancelar</button></div>`)}
+function cxSave(t){const v=+$('#x4').value;if(!v)return toast('Informe o valor');const cat=$('#x2').value;S.cx.push({id:uid(),data:$('#x1').value||today(),t,cat,desc:$('#x3').value,v,mei:t=='in'&&cat=='Mão de obra'?1:0});save();closeM();render()}
+// config / backup
+function cfgV(){const c=S.cfg,f=(k,l,t)=>`<label>${l}</label><input ${t||''} value="${esc(c[k])}" onchange="S.cfg.${k}=${k=='teto'?'+this.value||81000':'this.value'};save()">`;
+return`<h1>Configurações</h1><div class="card"><b>Dados da empresa (aparecem nos PDFs)</b>${f('nome','Nome da empresa')}${f('tel','Telefone/WhatsApp','type=tel')}${f('email','E-mail','type=email')}${f('cid','Cidade/Estado')}${f('teto','Teto anual do MEI (R$)','type=number')}<div class="row"><button class="btn s" onclick="signOut()">Sair da conta</button></div></div>
+<div class="card"><b>Backup</b><p class="k">Dados sincronizados com a nuvem para contas autorizadas. Exporte backups regularmente.</p><div class="row"><button class="btn" onclick="dl('backup-jm.json',new Blob([JSON.stringify(S)],{type:'application/json'}))">Exportar JSON</button><button class="btn s" onclick="csv()">Exportar caixa (CSV)</button></div>
+<label>Importar backup (.json)</label><input type="file" accept=".json,application/json" onchange="imp(this.files[0])"></div>
+<div class="card"><button class="btn r" style="width:100%" onclick="cf('demo',clr)">Limpar dados de exemplo</button></div>
+<div class="card"><b>Instalar no celular</b><p class="k">Abra este link no Chrome (Android) ou Safari (iPhone) → menu ⋮ ou Compartilhar → “Adicionar à tela inicial”.</p></div>`}
+function clr(){S.cli=S.cli.filter(x=>!x.demo);S.docs=S.docs.filter(x=>!x.demo);S.cx=S.cx.filter(x=>!x.demo);save();toast('Exemplos removidos');render()}
+function csv(){const r=[['Data','Tipo','Categoria','Descrição','Valor','Conta p/ teto MEI']].concat(S.cx.map(x=>[x.data,x.t=='in'?'Entrada':'Saída',x.cat,x.desc,x.v,x.mei?'Sim':'Não']));
+dl('caixa-jm.csv',new Blob(['\ufeff'+r.map(a=>a.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv'}))}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.cfg||!Array.isArray(j.cli)||!Array.isArray(j.docs)||!Array.isArray(j.cx))throw 0;S=j;applyPublicDefaults();save();toast('Backup importado');render()}catch(e){toast('Arquivo de backup inválido')}};r.readAsText(f)}
+function modal(h){$('#md').innerHTML='<div class="box">'+h+'</div>';$('#md').style.display='flex'}
+function closeM(){$('#md').style.display='none'}
+startApp().catch(e=>setAuth(true,'Falha ao iniciar o acesso: '+e.message));
+function spOff(){const e=$('#sp');if(!e)return;e.style.opacity=0;setTimeout(()=>e.remove(),500)}
+setTimeout(spOff,2800);
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
