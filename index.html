@@ -5,31 +5,31 @@
 <title>JM Construções</title>
 <meta name="claude:search" content="Sistema de gestão para pedreiro MEI: clientes, orçamentos e recibos em PDF, controle de caixa, termômetro do teto MEI e backup. Parecido com um app de ordens de serviço e mini ERP para prestadores de serviço.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e3a5f">
+<meta name="theme-color" content="#202326">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#657083;--pr:#1e3a5f;--ac:#f59e0b;--bd:#dde3ec;--ok:#198754;--er:#c62828;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151c;--card:#1a222d;--tx:#e8edf3;--mu:#98a4b5;--pr:#7fa8dc;--bd:#2c3846;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#10151c;--card:#1a222d;--tx:#e8edf3;--mu:#98a4b5;--pr:#7fa8dc;--bd:#2c3846;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f4f5;--card:#fff;--tx:#202326;--mu:#687078;--pr:#202326;--ac:#f5b500;--bd:#dfe2e5;--ok:#198754;--er:#c62828;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151719;--card:#222629;--tx:#f4f5f6;--mu:#aeb5ba;--pr:#f5b500;--bd:#3a4044;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#151719;--card:#222629;--tx:#f4f5f6;--mu:#aeb5ba;--pr:#f5b500;--bd:#3a4044;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-aside{position:fixed;left:0;top:0;bottom:0;width:210px;background:#1e3a5f;color:#fff;padding:14px 10px;display:none;flex-direction:column;gap:4px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#1e3a5f;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+aside{position:fixed;left:0;top:0;bottom:0;width:210px;background:#202326;color:#fff;padding:14px 10px;display:none;flex-direction:column;gap:4px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#202326;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
 nav button,aside button{flex:1;background:none;border:0;color:#cfd8e6;padding:8px 2px;font-size:11px;border-radius:10px;cursor:pointer}
-nav button b{display:block;font-size:20px}
+nav{overflow-x:auto;justify-content:flex-start}nav button{min-width:66px;flex:0 0 auto}nav button b{display:block;font-size:20px}
 aside button{flex:none;text-align:left;font-size:16px;padding:12px;display:flex;gap:10px}
 .on{background:var(--ac)!important;color:#1b2430!important;font-weight:700}
-main{padding:14px 14px 90px;max-width:900px;margin:0 auto}
-@media(min-width:800px){aside{display:flex}nav{display:none}main{margin-left:230px;padding-bottom:30px}}
-h1{font-size:22px;margin:4px 0 12px}h3{margin:14px 0 6px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
+main{padding:22px 22px 100px;max-width:1200px;margin:0 auto}
+@media(min-width:800px){aside{display:flex;width:236px;padding:22px 14px}nav{display:none}main{margin-left:256px;padding:28px 34px 40px;max-width:1500px}}
+h1{font-size:26px;letter-spacing:-.5px;margin:4px 0 8px}h1:after{content:"";display:block;width:44px;height:4px;background:var(--ac);border-radius:4px;margin-top:9px}h3{margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 5px 18px #00000008}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .k{font-size:12px;color:var(--mu)}.v{font-size:20px;font-weight:700}
 .btn{background:var(--pr);color:#fff;border:0;border-radius:12px;padding:14px 16px;font-size:16px;font-weight:600;cursor:pointer;min-height:48px}
-.btn.a{background:var(--ac);color:#1b2430}.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--er)}
+.btn.a{background:var(--ac);color:#202326}.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--er)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1}
 input,select,textarea{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;margin:3px 0 8px}
 label{font-size:12px;color:var(--mu)}
@@ -43,119 +43,29 @@ label{font-size:12px;color:var(--mu)}
 canvas{border:1px dashed var(--mu);border-radius:10px;background:#fff;width:100%;touch-action:none}
 #ts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 16px;border-radius:99px;z-index:30;display:none}
 .neg{color:var(--er)}.pos{color:var(--ok)}
-#sp{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#1e3a5f,#0f2036);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .5s;cursor:pointer}
-#sp svg{width:min(80vw,320px);animation:spi 1s ease-out both}#sp p{margin:0;color:#cfd8e6;animation:spi 1s .4s ease-out both}#sp small{color:#f59e0b;animation:spi 1s .8s ease-out both}
-.auth{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px}.auth-box{width:100%;max-width:420px}.auth-box h1{margin-top:0}.auth-msg{color:var(--er);min-height:1.4em}
+#sp{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 35%,#343a3e,#151719 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .5s;cursor:pointer}
+#sp img{width:min(88vw,560px);border-radius:14px;box-shadow:0 24px 70px #0009;animation:spi 1s ease-out both}#sp p{margin:0;color:#cfd8e6;animation:spi 1s .4s ease-out both}#sp small{color:#f59e0b;animation:spi 1s .8s ease-out both}
 @keyframes spi{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.k{line-height:1.5}.btn{transition:transform .15s,filter .15s}.btn:active{transform:translateY(1px)}@media(max-width:799px){main{padding:18px 14px 100px}.g{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div id="sp" onclick="spOff()"><svg viewBox="0 0 200 150" aria-label="JM Construções"><path d="M20 74 L100 6 L180 74 V132 H20Z" fill="#f59e0b"/><path d="M100 6 L180 74 V132 H100Z" fill="#fff" opacity=".12"/><rect x="84" y="92" width="32" height="40" fill="#1e3a5f"/><text x="100" y="78" text-anchor="middle" fill="#1e3a5f" font-family="Arial" font-weight="800" font-size="34">JM</text><text x="100" y="148" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="20">Construções</text></svg><p>Serviços de Pedreiro, Alvenaria e Reformas</p><small>Toque para entrar</small></div>
-<section id="auth" class="auth"><div class="card auth-box"><h1>JM Construções</h1><p>Entre com sua conta autorizada.</p><form id="login"><label>E-mail</label><input id="login-email" type="email" autocomplete="username" required><label>Senha</label><input id="login-password" type="password" autocomplete="current-password" required><button class="btn" type="submit" style="width:100%">Entrar</button></form><p id="auth-msg" class="auth-msg" role="status"></p></div></section>
+<div id="sp" onclick="spOff()"><img src="logo-jm.png" alt="JM Construções"><svg style="display:none" viewBox="0 0 200 150" aria-label="JM Construções"><path d="M20 74 L100 6 L180 74 V132 H20Z" fill="#f59e0b"/><path d="M100 6 L180 74 V132 H100Z" fill="#fff" opacity=".12"/><rect x="84" y="92" width="32" height="40" fill="#1e3a5f"/><text x="100" y="78" text-anchor="middle" fill="#1e3a5f" font-family="Arial" font-weight="800" font-size="34">JM</text><text x="100" y="148" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="20">Construções</text></svg><p>Serviços de Pedreiro, Alvenaria e Reformas</p><small>Toque para entrar</small></div>
 <aside id="sd"></aside><main id="mn"></main><nav id="nv"></nav><div id="md"></div><div id="ts"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const DEF={nome:'JM Construções'},$=s=>document.querySelector(s),R=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
+const DEF={nome:'Jose Milton Oliveira Silva',cnpj:'23.182.845/0001-40',cpf:'002.329.403-55',regime:'Optante pelo SIMEI (MEI). Não optante pelo Simples Nacional.'},K='jm_v1',$=s=>document.querySelector(s),R=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
 esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
 uid=()=>Math.random().toString(36).slice(2,9),today=()=>new Date().toISOString().slice(0,10),
 fd=d=>d.split('-').reverse().join('/'),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
-let S,V='home',ed=null,pend=null,cm=today().slice(0,7),q='',supa=null,stateVersion=null,syncTimer=null,syncConflict=false,syncChain=Promise.resolve();
-function save(){
-if(supa&&stateVersion!==null&&!syncConflict){clearTimeout(syncTimer);syncTimer=setTimeout(syncState,500)}
-}
-function syncState(){
-syncChain=syncChain.then(async()=>{
-if(!supa||stateVersion===null||syncConflict)return false;
-const expected=stateVersion,snapshot=JSON.parse(JSON.stringify(S));
-let result;
-try{result=await supa.from('jm_app_state').update({data:snapshot,version:expected+1}).eq('id',1).eq('version',expected).select('version').maybeSingle()}
-catch(e){toast('Erro ao sincronizar: '+e.message);return false}
-const{data,error}=result;
-if(error){toast('Erro ao sincronizar: '+error.message);return false}
-if(!data){syncConflict=true;toast('Os dados mudaram em outro aparelho. Saia e entre novamente para carregar a versão atual.');return false}
-stateVersion=data.version;
-return true;
-}).catch(e=>{toast('Erro ao sincronizar: '+e.message);return false});
-return syncChain;
-}
+let S,V='home',ed=null,pend=null,cm=today().slice(0,7),q='';
+function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Não foi possível salvar neste navegador')}}
 function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
-function setAuth(show,message=''){
-$('#auth').style.display=show?'flex':'none';
-$('#sd').style.display=show?'none':'';
-$('#mn').style.display=show?'none':'';
-$('#nv').style.display=show?'none':'';
-$('#auth-msg').textContent=message;
-}
-function applyPublicDefaults(){
-S.cfg=S.cfg||{};
-S.cfg.nome=DEF.nome;
-delete S.cfg.cnpj;delete S.cfg.cpf;delete S.cfg.regime;
-}
-async function loadCloudState(){
-const{data,error}=await supa.from('jm_app_state').select('data,version').eq('id',1).maybeSingle();
-if(error)throw new Error(error.message);
-if(data){S=data.data;stateVersion=data.version}
-else{
-S=seed();
-const{data:created,error:createError}=await supa.from('jm_app_state').insert({id:1,data:S,version:1}).select('version').single();
-if(createError){
-if(createError.code!=='23505')throw new Error(createError.message);
-const{data:existing,error:retryError}=await supa.from('jm_app_state').select('data,version').eq('id',1).single();
-if(retryError)throw new Error(retryError.message);
-S=existing.data;stateVersion=existing.version;
-}else stateVersion=created.version;
-}
-const previous=JSON.stringify(S);
-applyPublicDefaults();
-if(JSON.stringify(S)!==previous){
-const expected=stateVersion;
-const{data:updated,error:updateError}=await supa.from('jm_app_state').update({data:S,version:expected+1}).eq('id',1).eq('version',expected).select('version').maybeSingle();
-if(updateError)throw new Error(updateError.message);
-if(!updated)throw new Error('Os dados mudaram em outro aparelho. Entre novamente para carregar a versão atual.');
-stateVersion=updated.version;
-}
-}
-async function enterApp(){
-setAuth(true,'Carregando dados protegidos...');
-try{await loadCloudState();render();setAuth(false)}
-catch(e){setAuth(true,'Não foi possível carregar os dados: '+e.message)}
-}
-async function startApp(){
-if(!window.supabase?.createClient||!window.JM_SUPABASE_URL||!window.JM_SUPABASE_ANON_KEY){
-setAuth(true,'Configure o projeto Supabase antes de entrar.');
-return;
-}
-supa=window.supabase.createClient(window.JM_SUPABASE_URL,window.JM_SUPABASE_ANON_KEY);
-const{data,error}=await supa.auth.getSession();
-if(error){setAuth(true,'Não foi possível verificar o acesso: '+error.message);return}
-supa.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){stateVersion=null;S=null;setAuth(true);$('#login-password').value=''}});
-if(data.session)await enterApp();else setAuth(true);
-}
-$('#login').addEventListener('submit',async e=>{
-e.preventDefault();
-if(!supa){setAuth(true,'O acesso ainda não foi configurado.');return}
-const email=$('#login-email').value.trim(),password=$('#login-password').value;
-try{
-const{error}=await supa.auth.signInWithPassword({email,password});
-if(error){setAuth(true,'Não foi possível entrar: '+error.message);return}
-await enterApp();
-}catch(error){setAuth(true,'Não foi possível entrar: '+error.message)}
-});
-async function signOut(){
-clearTimeout(syncTimer);
-if(syncConflict){
-const{error}=await supa.auth.signOut();
-if(error)toast('Não foi possível sair: '+error.message);
-return;
-}
-if(!await syncState()){toast('Não foi possível sair antes de sincronizar os dados. Tente novamente.');return}
-try{const{error}=await supa.auth.signOut();if(error)toast('Não foi possível sair: '+error.message)}
-catch(error){toast('Não foi possível sair: '+error.message)}
-}
 function cf(k,f){if(pend==k){pend=null;f()}else{pend=k;toast('Toque de novo para confirmar');setTimeout(()=>pend=null,3000)}}
-function seed(){return{cfg:{...DEF,tel:'',email:'',cid:'',teto:81000},n:1,cx:[],cli:[],docs:[]}}
+function seed(){return{cfg:{...DEF,tel:'',email:'',cid:'',teto:81000},n:2,cx:[],
+cli:[{id:'c1',nome:'Maria da Silva (exemplo)',doc:'000.000.000-00',tel:'11999999999',end:'Rua das Flores, 100 - Centro',obs:'Cliente fictício',demo:1}],
+docs:[{id:'d1',tipo:'Recibo',num:1,cli:'c1',data:today(),itens:[{d:'Alvenaria - levantamento de muro',q:3,u:'diária',v:200,k:'mo'},{d:'Repasse para compra de tijolos',q:1,u:'un',v:350,k:'mat'}],pag:'Pix',obs:'',st:'Pago',demo:1}]}}
 const tot=(d,k)=>sum(d.itens.filter(i=>!k||i.k==k),i=>i.q*i.v),
 cl=id=>S.cli.find(c=>c.id==id)||{nome:'—',doc:'',tel:'',end:''};
 function sync(d){S.cx=S.cx.filter(x=>x.doc!=d.id);
@@ -173,12 +83,12 @@ return p.reduce((a,x,i)=>i?a+((i==p.length-1&&(r<100||r%100==0))?' e ':', ')+x:x
 function ext(v){const r=Math.floor(v+1e-9),c=Math.round((v-r)*100);let s='';
 if(r)s=num(r)+(r==1?' real':(r%1e6==0?' de reais':' reais'));if(c)s+=(s?' e ':'')+num(c)+(c==1?' centavo':' centavos');return s||'zero real'}
 // navegação
-const NAV=[['home','🏠','Início'],['cli','👷','Clientes'],['docs','📄','Documentos'],['cx','💰','Caixa'],['cfg','⚙️','Config']];
+const NAV=[['home','⌂','Início'],['cli','♙','Clientes'],['works','▦','Obras'],['docs','▤','Documentos'],['contracts','✎','Contratos'],['team','♟','Equipe'],['daily','✓','Presenças'],['cx','＄','Caixa'],['suppliers','▣','Fornecedores'],['invoices','▧','Notas fiscais'],['alerts','●','Avisos'],['cfg','⚙','Config.']];
 function render(){const h=NAV.map(n=>`<button class="${V==n[0]?'on':''}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[2]}</button>`).join('');
 $('#nv').innerHTML=h;$('#sd').innerHTML=logoSvg()+NAV.map(n=>`<button class="${V==n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]} ${n[2]}</button>`).join('');
-$('#mn').innerHTML=({home,cli:cliV,docs:docsV,cx:cxV,cfg:cfgV})[V]();window.scrollTo(0,0)}
+const pages={home,cli:cliV,docs:docsV,cx:cxV,cfg:cfgV,works:worksV,contracts:contractsV,team:teamV,daily:dailyV,suppliers:suppliersV,invoices:invoicesV,alerts:alertsV};$('#mn').innerHTML=pages[V]();window.scrollTo(0,0)}
 function go(v){V=v;render()}
-function logoSvg(){return`<svg viewBox="0 0 180 56" style="width:100%;margin-bottom:14px"><path d="M6 30 L30 8 L54 30 V52 H6Z" fill="#f59e0b" opacity=".9"/><rect x="24" y="36" width="12" height="16" fill="#1e3a5f"/><text x="60" y="30" fill="#fff" font-family="Arial" font-weight="800" font-size="22">JM</text><text x="60" y="48" fill="#cfd8e6" font-family="Arial" font-size="13">Construções</text></svg>`}
+function logoSvg(){return`<div style="padding:10px 8px 18px;border-bottom:1px solid #ffffff22;margin-bottom:12px"><img src="logo-jm.png" alt="JM Construções" style="width:100%;border-radius:8px"><div style="font-size:10px;letter-spacing:2px;color:#f5b500;margin-top:8px">GESTÃO DE OBRAS</div></div>`}
 // início
 function home(){const m=today().slice(0,7),y=m.slice(0,4),mo=sum(S.cx.filter(x=>x.t=='in'&&x.mei&&x.data.startsWith(m)),x=>x.v),
 ds=sum(S.cx.filter(x=>x.t=='out'&&x.data.startsWith(m)),x=>x.v),ab=S.docs.filter(d=>d.tipo=='Orçamento'&&d.st=='Aberto'),
@@ -243,7 +153,7 @@ function via(p,d,y,lbl){const c=S.cfg,L=12,W=186,cc=cl(d.cli);
 p.setFillColor(30,58,95);p.triangle(L,y+17,L+11,y+6,L+22,y+17,'F');p.rect(L+3,y+17,16,9,'F');p.setFillColor(245,158,11);p.rect(L+9,y+20,4,6,'F');
 p.setTextColor(30,58,95);p.setFont('helvetica','bold');p.setFontSize(16);p.text('JM Construções',L+26,y+16);
 p.setFont('helvetica','normal');p.setFontSize(8);p.setTextColor(70);
-p.text(c.nome||'JM Construções',L+26,y+20.5);p.text([c.tel,c.email,c.cid].filter(Boolean).join('  |  '),L+26,y+24);p.setFontSize(8);
+p.text((c.nome||'JM Construções')+(c.cnpj?'  |  CNPJ '+c.cnpj:'')+(c.cpf?'  |  CPF '+c.cpf:''),L+26,y+20.5);p.text([c.tel,c.email,c.cid].filter(Boolean).join('  |  '),L+26,y+24);p.setFontSize(7);p.text(c.regime||'',L+26,y+27.3);p.setFontSize(8);
 if(lbl)p.text(lbl,L+W,y+8,{align:'right'});
 p.setDrawColor(245,158,11);p.setLineWidth(.8);p.line(L,y+29,L+W,y+29);
 p.setTextColor(20);p.setFont('helvetica','bold');p.setFontSize(12);p.text(d.tipo.toUpperCase()+' Nº '+String(d.num).padStart(3,'0'),L,y+36);p.text(fd(d.data),L+W,y+36,{align:'right'});
@@ -277,18 +187,48 @@ function cxForm(t){modal(`<h1>${t=='in'?'Nova entrada':'Nova despesa'}</h1><labe
 function cxSave(t){const v=+$('#x4').value;if(!v)return toast('Informe o valor');const cat=$('#x2').value;S.cx.push({id:uid(),data:$('#x1').value||today(),t,cat,desc:$('#x3').value,v,mei:t=='in'&&cat=='Mão de obra'?1:0});save();closeM();render()}
 // config / backup
 function cfgV(){const c=S.cfg,f=(k,l,t)=>`<label>${l}</label><input ${t||''} value="${esc(c[k])}" onchange="S.cfg.${k}=${k=='teto'?'+this.value||81000':'this.value'};save()">`;
-return`<h1>Configurações</h1><div class="card"><b>Dados da empresa (aparecem nos PDFs)</b>${f('nome','Nome da empresa')}${f('tel','Telefone/WhatsApp','type=tel')}${f('email','E-mail','type=email')}${f('cid','Cidade/Estado')}${f('teto','Teto anual do MEI (R$)','type=number')}<div class="row"><button class="btn s" onclick="signOut()">Sair da conta</button></div></div>
-<div class="card"><b>Backup</b><p class="k">Dados sincronizados com a nuvem para contas autorizadas. Exporte backups regularmente.</p><div class="row"><button class="btn" onclick="dl('backup-jm.json',new Blob([JSON.stringify(S)],{type:'application/json'}))">Exportar JSON</button><button class="btn s" onclick="csv()">Exportar caixa (CSV)</button></div>
+return`<h1>Configurações</h1><div class="card"><b>Dados da empresa (aparecem nos PDFs)</b>${f('nome','Nome do prestador')}${f('cnpj','CNPJ do MEI')}${f('cpf','CPF do titular')}${f('regime','Enquadramento (aparece no PDF)')}${f('tel','Telefone/WhatsApp','type=tel')}${f('email','E-mail','type=email')}${f('cid','Cidade/Estado')}${f('teto','Teto anual do MEI (R$)','type=number')}</div>
+<div class="card"><b>Backup</b><p class="k">Os dados ficam só neste aparelho/navegador. Exporte com frequência.</p><div class="row"><button class="btn" onclick="dl('backup-jm.json',new Blob([JSON.stringify(S)],{type:'application/json'}))">Exportar JSON</button><button class="btn s" onclick="csv()">Exportar caixa (CSV)</button></div>
 <label>Importar backup (.json)</label><input type="file" accept=".json,application/json" onchange="imp(this.files[0])"></div>
 <div class="card"><button class="btn r" style="width:100%" onclick="cf('demo',clr)">Limpar dados de exemplo</button></div>
 <div class="card"><b>Instalar no celular</b><p class="k">Abra este link no Chrome (Android) ou Safari (iPhone) → menu ⋮ ou Compartilhar → “Adicionar à tela inicial”.</p></div>`}
 function clr(){S.cli=S.cli.filter(x=>!x.demo);S.docs=S.docs.filter(x=>!x.demo);S.cx=S.cx.filter(x=>!x.demo);save();toast('Exemplos removidos');render()}
 function csv(){const r=[['Data','Tipo','Categoria','Descrição','Valor','Conta p/ teto MEI']].concat(S.cx.map(x=>[x.data,x.t=='in'?'Entrada':'Saída',x.cat,x.desc,x.v,x.mei?'Sim':'Não']));
 dl('caixa-jm.csv',new Blob(['\ufeff'+r.map(a=>a.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv'}))}
-function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.cfg||!Array.isArray(j.cli)||!Array.isArray(j.docs)||!Array.isArray(j.cx))throw 0;S=j;applyPublicDefaults();save();toast('Backup importado');render()}catch(e){toast('Arquivo de backup inválido')}};r.readAsText(f)}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.cfg||!Array.isArray(j.cli)||!Array.isArray(j.docs)||!Array.isArray(j.cx))throw 0;S=j;save();toast('Backup importado');render()}catch(e){toast('Arquivo de backup inválido')}};r.readAsText(f)}
 function modal(h){$('#md').innerHTML='<div class="box">'+h+'</div>';$('#md').style.display='flex'}
 function closeM(){$('#md').style.display='none'}
-startApp().catch(e=>setAuth(true,'Falha ao iniciar o acesso: '+e.message));
+
+// Módulos ampliados da JM Construções. Nesta versão os registros ainda são locais ao navegador.
+function ensureData(){const defs={works:[],team:[],daily:[],suppliers:[],contracts:[],invoices:[],alerts:[],materials:[],payments:[],expenses:[]};for(const [k,v] of Object.entries(defs))if(!Array.isArray(S[k]))S[k]=v;}
+const field=(id,label,type='text',value='',opts='')=>`<label>${label}</label><input id="${id}" type="${type}" value="${esc(value)}" ${opts}>`;
+function addRecord(title,fields,saveFn){modal(`<h1>${title}</h1>${fields}<div class="row"><button class="btn a" onclick="${saveFn}">Salvar registro</button><button class="btn s" onclick="closeM()">Cancelar</button></div>`)}
+function emptyCard(msg){return `<div class="card k">${msg}</div>`}
+function worksV(){return `<h1>Clientes e obras</h1><p class="k">Acompanhe cada obra, seus prazos, documentos, equipe e financeiro.</p><div class="row"><button class="btn a" onclick="newWork()">＋ Nova obra</button><button class="btn s" onclick="go('cli')">Ver clientes</button></div>${S.works.map(w=>`<div class="card"><div class="li"><div><b>${esc(w.nome)}</b><div class="k">${esc(w.cliente||'Cliente não informado')} · ${esc(w.end||'Endereço não informado')}</div></div><span class="tag">${esc(w.status)}</span></div><div class="g"><div><div class="k">Início previsto</div><b>${w.inicio?fd(w.inicio):'—'}</b></div><div><div class="k">Conclusão prevista</div><b>${w.fim?fd(w.fim):'—'}</b></div></div><div class="row"><button class="btn s" onclick="editWork('${w.id}')">Editar</button><button class="btn s" onclick="go('contracts')">Contratos</button></div></div>`).join('')||emptyCard('Nenhuma obra cadastrada. Cadastre a primeira obra para começar o acompanhamento.')}`}
+function newWork(w={}){const is=!!w.id;addRecord(is?'Editar obra':'Nova obra',`${field('wn','Nome/identificação da obra','text',w.nome||'')}${field('wc','Cliente','text',w.cliente||'')}${field('we','Endereço','text',w.end||'')}${field('wi','Início previsto','date',w.inicio||'')}${field('wf','Conclusão prevista','date',w.fim||'')}<label>Situação</label><select id="ws">${['Em orçamento','Aguardando início','Em andamento','Pausada','Concluída','Cancelada'].map(x=>`<option ${w.status==x?'selected':''}>${x}</option>`).join('')}</select><label>Observações</label><textarea id="wo">${esc(w.obs||'')}</textarea>`, `saveWork('${w.id||''}')`)}
+function saveWork(id){const w={id:id||uid(),nome:$('#wn').value,cliente:$('#wc').value,end:$('#we').value,inicio:$('#wi').value,fim:$('#wf').value,status:$('#ws').value,obs:$('#wo').value};if(!w.nome)return toast('Informe o nome da obra');const i=S.works.findIndex(x=>x.id==id);if(i>=0)S.works[i]=w;else S.works.push(w);save();closeM();render();toast('Obra salva')}
+function editWork(id){newWork(S.works.find(x=>x.id==id)||{})}
+function contractsV(){return `<h1>Contratos</h1><p class="k">Formalização de obras por preço global ou por etapas, com parcelas e testemunhas.</p><button class="btn a" onclick="newContract()">＋ Novo contrato</button>${S.contracts.map(c=>`<div class="card"><b>${esc(c.cliente)}</b><div class="k">${esc(c.obra)} · ${esc(c.modelo)} · ${c.data?fd(c.data):''}</div><div class="v">${R(c.valor)}</div><div class="k">${esc(c.status)}</div><div class="row"><button class="btn s" onclick="contractDetail('${c.id}')">Ver detalhes</button></div></div>`).join('')||emptyCard('Nenhum contrato registrado.')}`}
+function newContract(){addRecord('Novo contrato',`${field('cc','Cliente','text')}${field('co','Obra','text') }<label>Modalidade</label><select id="cm"><option>Preço global</option><option>Pagamento por etapas</option></select>${field('cv','Valor contratado (R$)','number')}${field('cd','Data','date',today())}<label>Condições de pagamento</label><textarea id="cp" placeholder="Descreva parcelas, etapas e vencimentos acordados"></textarea>${field('ct1','1ª testemunha')}${field('ct2','2ª testemunha')}`, 'saveContract()')}
+function saveContract(){const c={id:uid(),cliente:$('#cc').value,obra:$('#co').value,modelo:$('#cm').value,valor:+$('#cv').value||0,data:$('#cd').value,condicoes:$('#cp').value,t1:$('#ct1').value,t2:$('#ct2').value,status:'Rascunho'};if(!c.cliente||!c.valor)return toast('Informe cliente e valor');S.contracts.push(c);save();closeM();render();toast('Contrato registrado como rascunho')}
+function contractDetail(id){const c=S.contracts.find(x=>x.id==id);modal(`<h1>Contrato · ${esc(c.cliente)}</h1><div class="card"><b>${esc(c.obra)}</b><p>${esc(c.modelo)} · ${R(c.valor)}</p><p class="k">Condições: ${esc(c.condicoes||'Não informadas')}</p><p class="k">Testemunhas: ${esc(c.t1||'—')} / ${esc(c.t2||'—')}</p><span class="tag">${esc(c.status)}</span></div><p class="k">Este registro é um controle administrativo. A geração de contrato jurídico em PDF será integrada após revisão do modelo legal.</p><button class="btn s" onclick="closeM()">Fechar</button>`)}
+function teamV(){return `<h1>Equipe</h1><p class="k">Profissionais, serventes, valores-base e situação.</p><button class="btn a" onclick="newWorker()">＋ Cadastrar profissional</button>${S.team.map(t=>`<div class="card"><b>${esc(t.nome)}</b><div class="k">${esc(t.funcao)} · ${esc(t.tel||'Sem telefone')}</div><div class="v">${R(t.diaria)} <small class="k">/ diária</small></div><span class="tag">${esc(t.status)}</span></div>`).join('')||emptyCard('Cadastre pedreiros, serventes e outros profissionais.')}`}
+function newWorker(){addRecord('Cadastrar profissional',`${field('tn','Nome completo')}${field('tf','Função')}${field('tt','Telefone','tel')}${field('td','Valor da diária (R$)','number')}<label>Situação</label><select id="tst"><option>Ativo</option><option>Inativo</option></select>`, 'saveWorker()')}
+function saveWorker(){const t={id:uid(),nome:$('#tn').value,funcao:$('#tf').value,tel:$('#tt').value,diaria:+$('#td').value||0,status:$('#tst').value};if(!t.nome)return toast('Informe o nome');S.team.push(t);save();closeM();render()}
+function dailyV(){return `<h1>Registro diário</h1><p class="k">Marque a presença por obra e profissional. O valor da diária é registrado no momento do lançamento.</p><button class="btn a" onclick="newDaily()">＋ Registrar dia de trabalho</button>${S.daily.slice().reverse().map(d=>`<div class="card"><b>${fd(d.data)}</b><div class="k">${esc(d.obra)} · ${esc(d.funcionario)}</div><div class="li"><span>${esc(d.presenca)}</span><b>${R(d.valor)}</b></div></div>`).join('')||emptyCard('Nenhuma presença registrada.')}`}
+function newDaily(){addRecord('Registro de presença',`${field('dd','Data','date',today())}${field('dob','Obra')}${field('df','Funcionário') }<label>Ocorrência</label><select id="dp"><option>Presente</option><option>Meio período</option><option>Ausente</option><option>Folga</option><option>Afastamento</option></select>${field('dv','Valor calculado (R$)','number')}`, 'saveDaily()')}
+function saveDaily(){const d={id:uid(),data:$('#dd').value,obra:$('#dob').value,funcionario:$('#df').value,presenca:$('#dp').value,valor:+$('#dv').value||0};if(!d.funcionario)return toast('Informe o funcionário');S.daily.push(d);save();closeM();render()}
+function suppliersV(){return `<h1>Fornecedores</h1><p class="k">Cadastro e histórico de fornecedores e compras por obra.</p><button class="btn a" onclick="newSupplier()">＋ Novo fornecedor</button>${S.suppliers.map(s=>`<div class="card"><b>${esc(s.nome)}</b><div class="k">${esc(s.categoria)} · ${esc(s.tel||'')}</div><div class="k">${esc(s.email||'')}</div></div>`).join('')||emptyCard('Nenhum fornecedor cadastrado.')}`}
+function newSupplier(){addRecord('Novo fornecedor',`${field('sn','Nome/Razão social')}${field('sc','Categoria')}${field('st','Telefone','tel')}${field('se','E-mail','email')}${field('sa','Endereço')}${field('sdoc','CPF/CNPJ')}`, 'saveSupplier()')}
+function saveSupplier(){const s={id:uid(),nome:$('#sn').value,categoria:$('#sc').value,tel:$('#st').value,email:$('#se').value,end:$('#sa').value,doc:$('#sdoc').value};if(!s.nome)return toast('Informe o fornecedor');S.suppliers.push(s);save();closeM();render()}
+function invoicesV(){return `<h1>Notas fiscais</h1><p class="k">Registre notas emitidas no portal oficial. A emissão continua sendo realizada externamente.</p><div class="row"><button class="btn a" onclick="newInvoice()">＋ Registrar nota</button><a class="btn s" href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener">Abrir emissor nacional ↗</a></div>${S.invoices.map(n=>`<div class="card"><b>Nota ${esc(n.numero)}</b><div class="k">${esc(n.cliente)} · ${n.data?fd(n.data):''}</div><div class="v">${R(n.valor)}</div><div class="k">${esc(n.status)}</div></div>`).join('')||emptyCard('Nenhuma nota fiscal registrada.')}`}
+function newInvoice(){addRecord('Registrar nota fiscal',`${field('in','Número oficial')}${field('icl','Cliente')}${field('iob','Obra')}${field('idat','Data','date',today())}${field('iv','Valor do serviço (R$)','number')}<label>Situação</label><select id="ist"><option>Emitida</option><option>Cancelada</option><option>Substituída</option></select>`, 'saveInvoice()')}
+function saveInvoice(){const n={id:uid(),numero:$('#in').value,cliente:$('#icl').value,obra:$('#iob').value,data:$('#idat').value,valor:+$('#iv').value||0,status:$('#ist').value};if(!n.numero)return toast('Informe o número oficial');S.invoices.push(n);save();closeM();render()}
+function alertsV(){return `<h1>Central de notificações</h1><p class="k">Avisos demonstrativos desta versão. Alertas automáticos e e-mails exigem rotina de servidor.</p><div class="card"><b>Importante · Acompanhamento de obras</b><p class="k">A revisão das obras deverá ocorrer a cada 15 dias.</p></div><div class="card"><b>Informativo · Backups</b><p class="k">Até a conexão com servidor, exporte manualmente uma cópia em Configurações.</p></div><div class="card"><b>Importante · Financeiro</b><p class="k">Acompanhe parcelas e despesas pendentes.</p></div>`}
+S=load();if(!S){S=seed();S.docs.forEach(sync);save()}
+ensureData();
+for(const k in DEF)if(!S.cfg[k]){S.cfg[k]=DEF[k];save()}
+render();
 function spOff(){const e=$('#sp');if(!e)return;e.style.opacity=0;setTimeout(()=>e.remove(),500)}
 setTimeout(spOff,2800);
 </script>
